@@ -77,9 +77,7 @@ figcaption,strong{font-weight:600}.btn,.tabs button{font-weight:500}
 <main class="w">
 <section id="paquetes"><h2>Nuestros paquetes</h2><div class="tabs" id="tabs"></div><p id="intro"></p><div class="g" id="packs"></div><div id="extra"></div></section>
 <section id="trabajos"><h2>Trabajos realizados</h2>
-<div id="admin" class="box" hidden><h3>Subir un trabajo</h3><p>Solo tú y tus editores ven este panel. Máximo 32 MB por archivo; si un video pesa más, pega su enlace.</p>
-<div id="form"><input id="tit" placeholder="Nombre del proyecto" maxlength="80"><select id="cat"><option value="video">Video</option><option value="diseno">Diseño o foto</option></select><label>Archivos (para un álbum, selecciona varias fotos a la vez)<input type="file" id="file" accept="image/*,video/*" multiple></label><input id="link" placeholder="O enlace (https://…)"><button class="btn" id="up">Publicar trabajo</button><span id="msg" role="status"></span></div></div>
-<div class="tabs" id="filtros"></div><p id="vacio">Cargando trabajos…</p><div class="g" id="gal"></div></section>
+<div class="tabs" id="filtros"></div><p id="vacio"></p><div class="g" id="gal"></div></section>
 <section id="condiciones"><h2>Términos y condiciones</h2>
 <h3>Inversión en ads</h3><p>La estructuración de la pieza publicitaria corre por nuestra cuenta (puedes participar en las ideas), pero la inversión la asume en su totalidad el cliente.</p>
 <h3>Revisión y aprobaciones</h3><p>Todo contenido (copy y diseño) requiere tu aprobación antes de publicarse. Se permiten hasta 3 ajustes por pieza; los cambios adicionales o de último minuto tienen un cargo extra.</p>
@@ -116,31 +114,18 @@ list.forEach(([n,pr,u,items])=>{const c=el("article","",$("packs"));c.className=
 $("extra").replaceChildren();if(!i){const x=el("div","",$("extra"));x.className="box";el("h3","Servicios extras",x);[["Optimización de la cuenta","Biografía y links, historias destacadas, identidad visual y guía de feed."],["Banco de recursos visuales","15 fotos finales y clips breves editados, capturados en tu negocio con iluminación y sonido."],["Jornada extra o reels adicionales","Cobertura de un evento o reels fuera del cupo mensual."]].forEach(([t,d])=>{const p=el("p","",x);el("strong",t+": ",p);p.append(d)})}}
 tabs($("tabs"),S.map(s=>s[0]),show);show(0);
 
-let works=[],filter=0,db,assets;
+let works=[{"id": "mxz8b3lx", "title": "fotos cumpleaños", "cat": "diseno", "video": false, "assets": ["media/c63836c15ef310a1d9924b625d569d53.jpg", "media/c8b18386d55ffc26a4f15b2d8775aa31.jpg", "media/455928d0f9e59089c1bbefea0b9d24b2.jpg", "media/8d1442d5fb8d4e5d582eab292542cd76.jpg", "media/3f5148986dd9d8e6ba0b66520ebed035.jpg", "media/baf3f5011acf64f5d5653cf5b30bbd12.jpg", "media/0843d172b11682b617a024901e84af63.jpg"]}, {"id": "mxz83o94", "title": "fotos navideñas", "cat": "diseno", "video": false, "assets": ["media/c12ec0a46cceca9f4383dc2834ab2c28.jpg", "media/e62bc657840edb6c5791d6617700d12c.jpg", "media/03dadcdcfa6568c8dbed70f5b918a86b.jpg", "media/09dc8355a67849fcdc05bc2dd66002b1.jpg", "media/582e7975d7fb30d1afbd01686ac294bf.jpg"]}, {"id": "mxz81ta0", "title": "fotos servicio", "cat": "diseno", "video": false, "assets": ["media/c7b052760f610ca4324b2d11fdf180c8.jpg", "media/73a6d3724c2bfa9a7ad97fc89b1059bc.jpg", "media/f55563c32251ac857455b8fccc9ecfd8.jpg", "media/b26ae53d389e11964399701ec712a1d8.jpg", "media/c06e4990a6864d67f4f2c9c507ea02bd.jpg", "media/41eb28a382d6fbaee7a53d56701390dc.jpg", "media/b15c9a432ce0cf610c302603987a5d31.jpg"]}, {"id": "mxz7j5rc", "title": "webify", "cat": "diseno", "video": false, "assets": ["media/b1341d316ba67e619527ed3f532cc4b9.jpg"]}, {"id": "mxz7ij5e", "title": "dep. creativo", "cat": "video", "video": true, "assets": ["media/2f0b785a87d20a0e895a7de41e9de721.mp4"]}, {"id": "mxz7hu9b", "title": "dep. creativo", "cat": "video", "video": true, "assets": ["media/d15f9b0525f8ede7ae29db5b9a85f18d.mp4"]}, {"id": "mxz7fe0y", "title": "Webify", "cat": "video", "video": true, "assets": ["media/686e6b480e80afeee2bf24036711c187.mp4"]}, {"id": "mxz7azyc", "title": "larks piercer", "cat": "video", "video": true, "assets": ["media/7667d97b0b6c6ac5d3253ef59e403807.mp4"]}],filter=0,db,assets;
 function gallery(){const g=$("gal");g.replaceChildren();const l=works.filter(w=>!filter||w.cat===(filter==1?"video":"diseno"));
 $("vacio").textContent=l.length?"":"Muy pronto publicaremos aquí nuestros proyectos.";
 l.forEach(w=>{const f=el("figure","",g);
 const ids=w.assets||(w.asset?[w.asset]:[]);
-if(ids.length){const m=el(w.video?"video":"img","",f),url=i=>"/_blob/"+encodeURIComponent(ids[i]);m.src=url(0);if(w.video){m.controls=true;m.preload="metadata";m.playsInline=true}else m.alt=w.title;
+if(ids.length){const m=el(w.video?"video":"img","",f),url=i=>ids[i];m.src=url(0);if(w.video){m.controls=true;m.preload="metadata";m.playsInline=true}else m.alt=w.title;
 if(ids.length>1){let i=0;const bar=el("div","",f);bar.className="album";const prev=el("button","‹",bar),num=el("span","1 de "+ids.length,bar),next=el("button","›",bar);prev.ariaLabel="Foto anterior";next.ariaLabel="Foto siguiente";const go=d=>{i=(i+d+ids.length)%ids.length;m.src=url(i);num.textContent=(i+1)+" de "+ids.length};prev.onclick=()=>go(-1);next.onclick=m.onclick=()=>go(1)}}
 else if(/^https:\/\//.test(w.link)){const a=el("a","Ver proyecto",f);a.className="ext";a.href=w.link;a.target="_blank";a.rel="noopener"}
 el("figcaption",w.title,f);
 if(assets){const b=el("button","Eliminar",f);let sure=false;b.onclick=async()=>{if(!sure){sure=true;b.textContent="Toca otra vez para eliminar";return}try{await db.doc("trabajos/"+w.id).delete();for(const id of ids)await assets.delete(id)}catch(e){$("msg").textContent="No se pudo eliminar. Intenta de nuevo."}}}})}
 tabs($("filtros"),["Todos","Videos","Diseños"],i=>{filter=i;gallery()});
-$("up").onclick=async()=>{const fs=[...$("file").files],f=fs[0],link=$("link").value.trim(),title=$("tit").value.trim(),m=$("msg");
-if(!title||(!f&&!/^https:\/\//.test(link))){m.textContent="Escribe el nombre y elige un archivo o un enlace https.";return}
-if(fs.some(x=>x.size>32*1048576)){m.textContent="Algún archivo supera 32 MB. Comprímelo o pega un enlace.";return}
-if(fs.length>1&&fs.some(x=>!x.type.startsWith("image"))){m.textContent="Los álbumes son solo de fotos. Sube cada video por separado.";return}
-$("up").disabled=true;m.textContent="Publicando…";const done=[];
-try{const d={title,cat:$("cat").value,link:f?"":link,asset:"",video:false,t:Date.now()};for(const x of fs){m.textContent="Subiendo "+(done.length+1)+" de "+fs.length+"…";done.push((await assets.upload(x)).id)}
-if(f){d.asset=done[0];d.video=f.type.startsWith("video");if(done.length>1){d.assets=done;d.cat="diseno"}}
-await db.doc("trabajos/"+Date.now().toString(36)).set(d);m.textContent="Trabajo publicado.";$("tit").value=$("file").value=$("link").value=""}
-catch(e){for(const id of done)assets.delete(id).catch(()=>{});m.textContent="No se pudo publicar: "+(e.message||"intenta de nuevo")}$("up").disabled=false};
-(async()=>{const off=()=>{if(!works.length)$("vacio").textContent="Para ver la galería, inicia sesión o escríbenos y te enviamos muestras."};
-if(!window.claude){off();return}
-db=await claude.use("db");if(!db){off();return}
-assets=await claude.use("assets");$("admin").hidden=!assets;
-db.collection("trabajos").onSnapshot(s=>{works=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);gallery()},off)})();
+gallery();
 </script>
 <script>
 // animaciones al hacer scroll
